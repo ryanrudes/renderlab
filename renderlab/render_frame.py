@@ -1,5 +1,5 @@
-from IPython.core.display import Video, display
-from moviepy.editor import *
+from IPython.display import Video, display
+from moviepy.video.io.VideoFileClip import VideoFileClip
 
 import gymnasium as gym
 import time
@@ -74,6 +74,6 @@ class RenderFrame(gym.Wrapper):
         start = time.time()
         filename = 'temp-{start}.mp4'
         clip = VideoFileClip(self.path)
-        clip.write_videofile(filename, verbose = False)
+        clip.write_videofile(filename)
         display(Video(filename, embed = True))
         os.remove(filename)
